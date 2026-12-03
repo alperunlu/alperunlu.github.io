@@ -36,12 +36,15 @@
     <div>
       <h1 data-lang="en">Privacy Policy</h1>
       <h1 data-lang="tr" hidden>Gizlilik Politikası</h1>
+      <h1 data-lang="de" hidden>Datenschutzerklärung</h1>
       <p class="sub" data-lang="en">Sol de Cuba &middot; last updated 2 September 2026</p>
       <p class="sub" data-lang="tr" hidden>Sol de Cuba &middot; son güncelleme 2 Eylül 2026</p>
+      <p class="sub" data-lang="de" hidden>Sol de Cuba &middot; zuletzt aktualisiert am 2. September 2026</p>
     </div>
-    <nav class="lang-switch" aria-label="Language / Dil">
+    <nav class="lang-switch" aria-label="Language / Dil / Sprache">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-set-lang="tr" aria-pressed="false">TR</button>
+      <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
     </nav>
   </div>
 
@@ -122,10 +125,83 @@
     <footer>Sol de Cuba çevrimdışı, tek kişilik bir oyundur. Bu politika App Store'da
     dağıtılan iOS uygulamasını kapsar.</footer>
   </section>
+
+  <!-- GERMAN -->
+  <section data-lang="de" hidden>
+    <div class="box">
+      <p><b>Sol de Cuba erhebt keinerlei Daten.</b> Die App hat kein Benutzerkonto, keine
+      Analysefunktionen, keine Werbung und keine Dienste von Drittanbietern. Sie stellt
+      überhaupt keine Netzwerkanfragen. Nichts über Sie oder Ihr Gerät verlässt Ihr Telefon.</p>
+    </div>
+
+    <h2>Was die App speichert</h2>
+    <p>Das Spiel speichert Ihren Spielfortschritt — welches Kapitel Sie freigeschaltet
+    haben, ob die Kampagne abgeschlossen ist, Ihre beste Serie im Endlosmodus und ob
+    Sie den Ton stummgeschaltet haben — lokal auf dem Gerät selbst. Diese Daten
+    verlassen das Telefon nie, werden nicht auf unseren Servern gesichert und werden
+    gelöscht, wenn Sie die App löschen.</p>
+
+    <h2>Was die App nicht tut</h2>
+    <ul>
+      <li>Sie erhebt keinerlei personenbezogene Daten.</li>
+      <li>Sie verwendet keine Analyse-, Tracking- oder Werbe-IDs.</li>
+      <li>Sie enthält keine Drittanbieter-SDKs, die Daten sammeln.</li>
+      <li>Sie fragt nicht nach Ihrem Standort, Ihren Kontakten, Ihrer Kamera, Ihrem Mikrofon oder Ihren Fotos.</li>
+      <li>Sie stellt keine Verbindung zum Internet her, sodass keine Daten übertragen werden können.</li>
+    </ul>
+
+    <h2>Kinder</h2>
+    <p>Die App ist für alle Altersgruppen geeignet und erhebt wissentlich von niemandem
+    Daten, Kinder eingeschlossen — da sie überhaupt keine Daten erhebt.</p>
+
+    <h2>Änderungen</h2>
+    <p>Sollte eine zukünftige Version der App jemals Daten erheben, wird diese Seite vor
+    der Veröffentlichung der jeweiligen Version aktualisiert und die Änderung in den
+    Versionshinweisen der App beschrieben.</p>
+
+    <h2>Kontakt</h2>
+    <p>Fragen zu dieser Datenschutzerklärung? Kontaktieren Sie uns über <a href="https://github.com/alperunlu/soldecuba/issues">https://github.com/alperunlu/soldecuba/issues</a></p>
+
+    <footer>Sol de Cuba ist ein Offline-Einzelspieler-Spiel. Diese Datenschutzerklärung
+    gilt für die im App Store vertriebene iOS-Anwendung.</footer>
+  </section>
 </main>
 
 <script>
 (function () {
   var titles = {
     en: "Privacy Policy \u2014 Sol de Cuba",
-    tr: "Gizlilik Politikas\u0131 \u2014
+    tr: "Gizlilik Politikas\u0131 \u2014 Sol de Cuba",
+    de: "Datenschutzerkl\u00e4rung \u2014 Sol de Cuba"
+  };
+  var buttons = document.querySelectorAll("[data-set-lang]");
+  var nodes = document.querySelectorAll("[data-lang]");
+
+  function setLang(lang) {
+    if (!titles[lang]) lang = "en";
+    document.documentElement.lang = lang;
+    document.title = titles[lang];
+    nodes.forEach(function (el) {
+      el.hidden = el.getAttribute("data-lang") !== lang;
+    });
+    buttons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-set-lang") === lang));
+    });
+    try { localStorage.setItem("soldecuba_lang", lang); } catch (e) {}
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setLang(btn.getAttribute("data-set-lang"));
+    });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem("soldecuba_lang"); } catch (e) {}
+  var browserLang = (navigator.language || "").toLowerCase().slice(0, 2);
+  var initial = titles[saved] ? saved : (titles[browserLang] ? browserLang : "en");
+  setLang(initial);
+})();
+</script>
+</body>
+</html>
